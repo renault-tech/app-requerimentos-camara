@@ -34,9 +34,11 @@ export async function atualizarSessao(request: NextRequest) {
     }
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims() confere a assinatura do token localmente (chaves públicas do projeto, em cache) e só vai ao servidor
+  // de login quando o token precisa ser renovado; getUser() fazia essa ida em TODA requisição (navegação, clique,
+  // Server Action). Com chave simétrica (HS256), o próprio getClaims cai para getUser: nunca fica menos seguro.
+  const { data: dadosToken } = await supabase.auth.getClaims();
+  const user = dadosToken?.claims?.sub ? { id: dadosToken.claims.sub } : null;
 
   const { pathname } = request.nextUrl;
   const rotaProtegida = PREFIXOS_PROTEGIDOS.some((prefixo) => pathname.startsWith(prefixo));
