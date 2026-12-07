@@ -42,6 +42,14 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA_INICIAL }} />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+        {/* Lente do "liquid glass": distorce o fundo atrás de itens em vidro (só Chromium; nos demais navegadores vale o desfoque simples). */}
+        <svg className="lg-svg" width="0" height="0" aria-hidden focusable="false">
+          <filter id="lente-liquida" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018 0.026" numOctaves="2" seed="7" result="ruido" />
+            <feGaussianBlur in="ruido" stdDeviation="1.6" result="suave" />
+            <feDisplacementMap in="SourceGraphic" in2="suave" scale="34" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         {children}
       </body>
     </html>
