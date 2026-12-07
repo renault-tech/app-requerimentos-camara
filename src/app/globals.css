@@ -999,3 +999,28 @@ html.estilo-apple.dark .lg-ramo::before { background: rgba(255, 255, 255, 0.18);
   }
 }
 @media print { .lg-nav { display: none !important; } }
+
+/* ===== Liquid Glass: fundo creme, contêineres na cor da barra lateral e marca d'água ===== */
+html.estilo-apple {
+  --lg-vidro: rgba(255, 255, 255, 0.38);
+  --lg-cartao: var(--lg-vidro);
+}
+html.estilo-apple.dark { --lg-vidro: rgba(30, 40, 64, 0.34); }
+/* Fundo creme claro (um pouco mais escuro que o branco-azulado de antes) para o vidro se destacar. */
+html.estilo-apple:not(.dark) body,
+html.estilo-apple:not(.dark) .fundo-institucional {
+  background:
+    radial-gradient(720px 540px at 6% -6%, rgba(46, 107, 184, 0.14), transparent 62%),
+    radial-gradient(640px 460px at 98% 36%, rgba(233, 166, 59, 0.2), transparent 60%),
+    radial-gradient(780px 560px at 42% 112%, rgba(29, 79, 145, 0.1), transparent 60%),
+    linear-gradient(180deg, #f1ead9, #e8dfca);
+  background-attachment: fixed;
+}
+/* Marca da Prefeitura no fundo, bem suave: o vidro desfoca e "contorna" o desenho por trás dos cartões. */
+html.estilo-apple body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("/marca-fundo.png") no-repeat center 52% / min(62vmin, 560px) auto;
+  opacity: 0.16; filter: saturate(0.85);
+}
+html.estilo-apple.dark body::before { opacity: 0.1; filter: saturate(0.7) brightness(0.9); }
+@media print { html.estilo-apple body::before { display: none; } }
