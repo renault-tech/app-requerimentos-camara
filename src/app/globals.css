@@ -189,18 +189,10 @@ html.estilo-apple.dark .bg-white[class*="rounded-[1"] {
 }
 /* Barra lateral e cabeçalho: vidro. Claro = vidro branco com texto escuro;
    escuro = vidro marinho com texto claro (os textos já são claros). */
-html.estilo-apple :is(aside, header).tema-fixo {
-  -webkit-backdrop-filter: blur(28px) saturate(1.7);
-  backdrop-filter: blur(28px) saturate(1.7);
-}
-html.estilo-apple.dark :is(aside, header).tema-fixo {
-  background: rgba(10, 22, 40, 0.62) !important;
-}
 html.estilo-apple:not(.dark) :is(aside, header, .cab-pagina).tema-fixo {
   color: #0b1522;
 }
 html.estilo-apple:not(.dark) :is(aside, header).tema-fixo {
-  background: rgba(255, 255, 255, 0.6) !important;
   /* só a borda de baixo/lateral: a faixa de 3 px do topo é a cor do módulo (identidade) */
   border-bottom-color: rgba(12, 29, 51, 0.09) !important;
   border-right-color: rgba(12, 29, 51, 0.09) !important;
@@ -869,8 +861,8 @@ html:has(.emd) { scroll-behavior: smooth; }
 html.estilo-apple {
   --lg-mola: cubic-bezier(0.34, 1.56, 0.64, 1);
   --lg-desliza: cubic-bezier(0.22, 1, 0.36, 1);
-  --lg-vidro: rgba(255, 255, 255, 0.3);
-  --lg-cartao: rgb(var(--surface) / 0.52);
+  --lg-vidro: rgba(255, 255, 255, 0.46);
+  --lg-cartao: var(--lg-vidro);
   --lg-borda:
     inset 0 1px 0 rgba(255, 255, 255, 0.75),
     inset 0 0 0 1px rgba(255, 255, 255, 0.3),
@@ -879,7 +871,7 @@ html.estilo-apple {
     0 14px 36px -14px rgba(12, 29, 51, 0.26);
 }
 html.estilo-apple.dark {
-  --lg-vidro: rgba(30, 40, 64, 0.3);
+  --lg-vidro: rgba(30, 40, 64, 0.42);
   --lg-cartao: rgb(var(--surface) / 0.42);
   --lg-borda:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
@@ -904,12 +896,16 @@ html.estilo-apple.dark .bg-white[class*="rounded-[1"] {
 html.estilo-apple.dark .bg-white[class*="rounded-xl"],
 html.estilo-apple.dark .bg-white[class*="rounded-2xl"],
 html.estilo-apple.dark .bg-white[class*="rounded-[1"] { border-color: rgba(255, 255, 255, 0.1); }
+html.estilo-apple :is(aside, header).tema-fixo {
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+}
 html.estilo-apple:not(.dark) :is(aside, header).tema-fixo {
-  background: rgba(255, 255, 255, 0.42) !important;
+  background: rgba(255, 255, 255, 0.52) !important;
   box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.55), 0 8px 30px rgba(12, 29, 51, 0.08) !important;
 }
 html.estilo-apple.dark :is(aside, header).tema-fixo {
-  background: rgba(10, 22, 40, 0.46) !important;
+  background: rgba(10, 22, 40, 0.56) !important;
   box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 /* Diálogos, menus e listas flutuantes: vidro mais firme (precisam ler bem por cima de tudo). */
@@ -1001,11 +997,6 @@ html.estilo-apple.dark .lg-ramo::before { background: rgba(255, 255, 255, 0.18);
 @media print { .lg-nav { display: none !important; } }
 
 /* ===== Liquid Glass: fundo creme, contêineres na cor da barra lateral e marca d'água ===== */
-html.estilo-apple {
-  --lg-vidro: rgba(255, 255, 255, 0.38);
-  --lg-cartao: var(--lg-vidro);
-}
-html.estilo-apple.dark { --lg-vidro: rgba(30, 40, 64, 0.34); }
 /* Fundo gelo (cinza-azulado claro, um pouco mais escuro que o branco) para o vidro se destacar. */
 html.estilo-apple:not(.dark) body,
 html.estilo-apple:not(.dark) .fundo-institucional {
@@ -1080,11 +1071,6 @@ html.estilo-apple.dark .emd .emd-item-sel { background-color: color-mix(in srgb,
 /* 3. Texto secundário sobre vidro: um nível mais escuro no claro e mais claro no escuro (contraste ≥ 4,5:1). */
 html.estilo-apple:not(.dark) .emd .text-slate-500 { color: rgb(var(--slate-600)); }
 html.estilo-apple.dark .emd .text-slate-500 { color: rgb(var(--slate-400)); }
-/* 4. Barra lateral e cabeçalho um pouco mais firmes (o texto não depende do que passa atrás). */
-html.estilo-apple { --lg-vidro: rgba(255, 255, 255, 0.46); }
-html.estilo-apple.dark { --lg-vidro: rgba(30, 40, 64, 0.42); }
-html.estilo-apple:not(.dark) :is(aside, header).tema-fixo { background: rgba(255, 255, 255, 0.52) !important; }
-html.estilo-apple.dark :is(aside, header).tema-fixo { background: rgba(10, 22, 40, 0.56) !important; }
 /* 6. Campos (busca, selects, entradas) em vidro: translúcidos, com borda mais firme e brilho no foco. */
 html.estilo-apple :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea).bg-white {
   background-color: rgb(var(--surface) / 0.55) !important;
@@ -1117,19 +1103,23 @@ html.estilo-apple .emd-ws :is(.emd-painel) :is(input, select).bg-white { -webkit
    ficava em ~65 ms por quadro (p95 125 ms, 60 de 115 quadros travados); sem ele, ~17 ms (p95 30 ms, 5 de 290). Cartões e painéis
    mantêm a cor translúcida e o brilho da borda, SEM desfoque. O desfoque fica só no cabeçalho, na barra lateral e nas janelas/menus
    (poucos, pequenos e que cobrem o conteúdo) e nos cartões da home da Central (tela parada). Regra: não pôr `backdrop-filter` em
-   elemento grande que rola, anima ou aparece em lista. */
+   elemento grande que rola, anima ou aparece em lista.
+   Cor: sem desfoque o cartão perdia a saturação que o vidro da barra lateral dá ao fundo gelo e ficava mais branco que ela. `--gv-tom`
+   é o tom azulado que, sem desfoque, dá o mesmo resultado da barra (medido em pixels, claro e escuro). */
+html.estilo-apple { --gv-tom: 235 246 255; }
+html.estilo-apple.dark { --gv-tom: 22 50 96; }
 html.estilo-apple .bg-white[class*="rounded-xl"],
 html.estilo-apple .bg-white[class*="rounded-2xl"],
 html.estilo-apple .bg-white[class*="rounded-[1"] {
   -webkit-backdrop-filter: none; backdrop-filter: none;
-  background-color: rgb(var(--surface) / 0.66);
+  background-color: rgb(var(--gv-tom) / 0.8);
 }
 html.estilo-apple.dark .bg-white[class*="rounded-xl"],
 html.estilo-apple.dark .bg-white[class*="rounded-2xl"],
-html.estilo-apple.dark .bg-white[class*="rounded-[1"] { background-color: rgb(var(--surface) / 0.58); }
+html.estilo-apple.dark .bg-white[class*="rounded-[1"] { background-color: rgb(var(--gv-tom) / 0.58); }
 html.estilo-apple .emd-ws > :is(.emd-painel, section, aside):not(.emd-alca) {
   -webkit-backdrop-filter: none; backdrop-filter: none;
-  background-color: rgb(var(--surface) / 0.78);
+  background-color: rgb(var(--gv-tom) / 0.78);
 }
-html.estilo-apple.dark .emd-ws > :is(.emd-painel, section, aside):not(.emd-alca) { background-color: rgb(var(--surface) / 0.7); }
+html.estilo-apple.dark .emd-ws > :is(.emd-painel, section, aside):not(.emd-alca) { background-color: rgb(var(--gv-tom) / 0.7); }
 html.estilo-apple .emd-lista[role="listbox"] { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: transparent !important; }
