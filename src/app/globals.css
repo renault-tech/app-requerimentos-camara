@@ -1068,3 +1068,28 @@ html.estilo-apple.dark .hub-home-fundo {
     linear-gradient(180deg, #08111f, #050b15);
   background-attachment: fixed;
 }
+
+/* ===== Liquid Glass — padrão de contraste e controles (vale para todos os módulos) ===== */
+/* 1. Modo escuro: a linha "cumprida" (gradiente verde claro) não vira bloco cinza lavado. */
+html.dark [class*="from-emerald-50"] {
+  --tw-gradient-from: rgba(76, 208, 128, 0.16);
+  --tw-gradient-to: transparent;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+html.estilo-apple.dark .emd .emd-item-sel { background-color: color-mix(in srgb, var(--tipo, var(--modulo)) 22%, transparent); }
+/* 3. Texto secundário sobre vidro: um nível mais escuro no claro e mais claro no escuro (contraste ≥ 4,5:1). */
+html.estilo-apple:not(.dark) .emd .text-slate-500 { color: rgb(var(--slate-600)); }
+html.estilo-apple.dark .emd .text-slate-500 { color: rgb(var(--slate-400)); }
+/* 4. Barra lateral e cabeçalho um pouco mais firmes (o texto não depende do que passa atrás). */
+html.estilo-apple { --lg-vidro: rgba(255, 255, 255, 0.46); }
+html.estilo-apple.dark { --lg-vidro: rgba(30, 40, 64, 0.42); }
+html.estilo-apple:not(.dark) :is(aside, header).tema-fixo { background: rgba(255, 255, 255, 0.52) !important; }
+html.estilo-apple.dark :is(aside, header).tema-fixo { background: rgba(10, 22, 40, 0.56) !important; }
+/* 6. Campos (busca, selects, entradas) em vidro: translúcidos, com borda mais firme e brilho no foco. */
+html.estilo-apple :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea).bg-white {
+  background-color: rgb(var(--surface) / 0.55) !important;
+  border-color: rgb(var(--slate-300));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+html.estilo-apple :is(input, select, textarea).bg-white:focus { background-color: rgb(var(--surface) / 0.85) !important; }
+html.estilo-apple .emd-ws :is(.emd-painel) :is(input, select).bg-white { -webkit-backdrop-filter: none; backdrop-filter: none; }
