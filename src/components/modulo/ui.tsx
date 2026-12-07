@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { AvisoOk } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 
 /**
@@ -121,10 +122,11 @@ export function Campo({ rotulo, htmlFor, children, dica, className }: { rotulo: 
 
 /** Mensagem de formulário: erro, aviso (não bloqueia) ou confirmação. */
 export function Mensagem({ tipo, children }: { tipo: "erro" | "aviso" | "ok"; children: ReactNode }) {
+  // Confirmação de sucesso vira aviso (toast) no canto da tela, em vez de ocupar espaço no formulário; erro e aviso ficam junto do campo.
+  if (tipo === "ok") return <AvisoOk>{children}</AvisoOk>;
   const estilos = {
     erro: "border-red-200 bg-red-50 text-red-800",
     aviso: "border-amber-200 bg-amber-50 text-amber-900",
-    ok: "border-green-200 bg-green-50 text-green-900",
   } as const;
   return (
     <p role={tipo === "erro" ? "alert" : "status"} className={cn("rounded-lg border px-3 py-2 text-sm", estilos[tipo])}>

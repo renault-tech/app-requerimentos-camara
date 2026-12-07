@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
+import { Toaster } from "@/components/ui/toaster";
 import { SCRIPT_TEMA_INICIAL } from "@/lib/tema";
 
 const geistSans = localFont({
@@ -51,6 +52,7 @@ export default function RootLayout({
           </filter>
         </svg>
         {children}
+        <Toaster />
       </body>
     </html>
   );
