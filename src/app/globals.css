@@ -1006,14 +1006,22 @@ html.estilo-apple {
   --lg-cartao: var(--lg-vidro);
 }
 html.estilo-apple.dark { --lg-vidro: rgba(30, 40, 64, 0.34); }
-/* Fundo creme claro (um pouco mais escuro que o branco-azulado de antes) para o vidro se destacar. */
+/* Fundo gelo (cinza-azulado claro, um pouco mais escuro que o branco) para o vidro se destacar. */
 html.estilo-apple:not(.dark) body,
 html.estilo-apple:not(.dark) .fundo-institucional {
   background:
-    radial-gradient(720px 540px at 6% -6%, rgba(46, 107, 184, 0.14), transparent 62%),
-    radial-gradient(640px 460px at 98% 36%, rgba(233, 166, 59, 0.2), transparent 60%),
-    radial-gradient(780px 560px at 42% 112%, rgba(29, 79, 145, 0.1), transparent 60%),
-    linear-gradient(180deg, #f1ead9, #e8dfca);
+    radial-gradient(760px 560px at 6% -6%, rgba(46, 107, 184, 0.1), transparent 62%),
+    radial-gradient(800px 560px at 96% 110%, rgba(29, 79, 145, 0.08), transparent 60%),
+    linear-gradient(180deg, #e3e9f1, #d6dee9);
+  background-attachment: fixed;
+}
+/* Sem mancha dourada no escuro também. */
+html.estilo-apple.dark body,
+html.estilo-apple.dark .fundo-institucional {
+  background:
+    radial-gradient(760px 560px at 6% -6%, rgba(46, 107, 184, 0.4), transparent 62%),
+    radial-gradient(780px 560px at 42% 112%, rgba(91, 155, 232, 0.18), transparent 60%),
+    linear-gradient(180deg, #08111f, #050b15);
   background-attachment: fixed;
 }
 /* Marca da Prefeitura no fundo, bem suave: o vidro desfoca e "contorna" o desenho por trás dos cartões. */
