@@ -1028,7 +1028,17 @@ html.estilo-apple.dark .fundo-institucional {
 html.estilo-apple body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: url("/marca-fundo.png") no-repeat center 52% / min(62vmin, 560px) auto;
-  opacity: 0.16; filter: saturate(0.85);
+  opacity: 0.1; filter: saturate(0.85);
 }
-html.estilo-apple.dark body::before { opacity: 0.1; filter: saturate(0.7) brightness(0.9); }
+html.estilo-apple.dark body::before { opacity: 0.07; filter: saturate(0.7) brightness(0.9); }
 @media print { html.estilo-apple body::before { display: none; } }
+
+/* Painéis das áreas de trabalho (lista, gráficos, detalhe): um pouco menos transparentes para a marca do fundo não atrapalhar a leitura,
+   com o desfoque do vidro de volta (desligado só enquanto as colunas deslizam, regra `data-movendo` acima). */
+html.estilo-apple .emd-ws > :is(.emd-painel, section, aside):not(.emd-alca) {
+  background-color: rgb(var(--surface) / 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+html.estilo-apple.dark .emd-ws > :is(.emd-painel, section, aside):not(.emd-alca) { background-color: rgb(var(--surface) / 0.62); }
+html.estilo-apple .emd-ws[data-movendo] > :not(.emd-alca) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: rgb(var(--surface) / 0.92) !important; }
