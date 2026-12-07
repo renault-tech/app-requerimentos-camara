@@ -913,7 +913,7 @@ html.estilo-apple.dark :is(aside, header).tema-fixo {
   box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 /* Diálogos, menus e listas flutuantes: vidro mais firme (precisam ler bem por cima de tudo). */
-html.estilo-apple :is([role="dialog"], [role="menu"], [role="listbox"]) {
+html.estilo-apple :is([role="dialog"], [role="menu"], [role="listbox"]):not(.emd-lista) {
   background-color: rgb(var(--surface) / 0.74) !important;
   -webkit-backdrop-filter: blur(30px) saturate(1.9);
   backdrop-filter: blur(30px) saturate(1.9);
@@ -994,7 +994,7 @@ html.estilo-apple.dark .lg-ramo::before { background: rgba(255, 255, 255, 0.18);
 /* Quem pede menos transparência recebe superfícies sólidas. */
 @media (prefers-reduced-transparency: reduce) {
   html.estilo-apple .bg-white[class*="rounded-xl"], html.estilo-apple .bg-white[class*="rounded-2xl"], html.estilo-apple .bg-white[class*="rounded-[1"],
-  html.estilo-apple .lg-fundo, html.estilo-apple :is([role="dialog"], [role="menu"], [role="listbox"]) {
+  html.estilo-apple .lg-fundo, html.estilo-apple :is([role="dialog"], [role="menu"], [role="listbox"]):not(.emd-lista) {
     background: rgb(var(--surface)) !important; -webkit-backdrop-filter: none; backdrop-filter: none;
   }
 }
@@ -1027,7 +1027,7 @@ html.estilo-apple.dark .fundo-institucional {
 /* Marca da Prefeitura no fundo, bem suave: o vidro desfoca e "contorna" o desenho por trás dos cartões. */
 html.estilo-apple body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: url("/marca-fundo.png") no-repeat center 52% / min(62vmin, 560px) auto;
+  background: url("/marca-fundo.png") no-repeat center 52% / min(88vmin, 860px) auto;
   opacity: 0.1; filter: saturate(0.85);
 }
 html.estilo-apple.dark body::before { opacity: 0.07; filter: saturate(0.7) brightness(0.9); }
@@ -1042,3 +1042,29 @@ html.estilo-apple .emd-ws > :is(.emd-painel, section, aside):not(.emd-alca) {
 }
 html.estilo-apple.dark .emd-ws > :is(.emd-painel, section, aside):not(.emd-alca) { background-color: rgb(var(--surface) / 0.62); }
 html.estilo-apple .emd-ws[data-movendo] > :not(.emd-alca) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: rgb(var(--surface) / 0.92) !important; }
+
+/* Marca de fundo só dentro dos módulos: a home da Central não leva a marca. */
+body:has(.sem-marca)::before { display: none !important; }
+/* Cartões com vidro (classe usada onde o arredondamento não é o padrão da regra de cartões). */
+html.estilo-apple .lg-cartao {
+  background-color: var(--lg-cartao) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.9); backdrop-filter: blur(22px) saturate(1.9);
+  border-color: rgba(255, 255, 255, 0.4); box-shadow: var(--lg-borda);
+}
+html.estilo-apple.dark .lg-cartao { border-color: rgba(255, 255, 255, 0.1); }
+/* Home da Central: fundo gelo com manchas azuis (sem dourado), para o vidro dos cartões aparecer. */
+html.estilo-apple:not(.dark) .hub-home-fundo {
+  background:
+    radial-gradient(760px 520px at 8% -6%, rgba(46, 107, 184, 0.26), transparent 62%),
+    radial-gradient(700px 520px at 92% 30%, rgba(63, 130, 200, 0.2), transparent 62%),
+    radial-gradient(800px 560px at 40% 112%, rgba(29, 79, 145, 0.18), transparent 62%),
+    linear-gradient(180deg, #e3e9f1, #d3dce8);
+  background-attachment: fixed;
+}
+html.estilo-apple.dark .hub-home-fundo {
+  background:
+    radial-gradient(760px 520px at 8% -6%, rgba(46, 107, 184, 0.4), transparent 62%),
+    radial-gradient(700px 520px at 92% 30%, rgba(91, 155, 232, 0.18), transparent 62%),
+    linear-gradient(180deg, #08111f, #050b15);
+  background-attachment: fixed;
+}
