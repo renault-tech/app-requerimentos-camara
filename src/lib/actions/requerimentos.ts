@@ -52,6 +52,13 @@ export async function criarRequerimento(
   });
 
   if (error) {
+    if (error.code === "23505") {
+      // Número repetido é engano de digitação, não falha do sistema: diz qual número e o que fazer.
+      return {
+        sucesso: false,
+        erro: `Já existe um requerimento com o número ${analise.data.numero}. Confira o número ou procure o existente na lista.`,
+      };
+    }
     console.error("[criarRequerimento] erro na RPC:", error);
     return { sucesso: false, erro: traduzirErro(error.message) };
   }
