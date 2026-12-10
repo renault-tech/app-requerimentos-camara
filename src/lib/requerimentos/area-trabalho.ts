@@ -1,4 +1,5 @@
 import { normalizarBusca, agruparPorDimensao, type Dimensao, type LerParametro } from "@/lib/modulo/area-trabalho";
+import { compararNumeros } from "@/lib/requerimentos/numero";
 import type { OrdemLista } from "@/components/modulo/area-trabalho-lista";
 import type { RequerimentoDaLista } from "@/lib/dados/requerimentos";
 import { COR_FASE_VIVA, ROTULO_FASE } from "@/lib/requerimentos/cores-fase";
@@ -125,7 +126,7 @@ export function textoBuscaRequerimento(r: LinhaRequerimento): string {
   return [r.numero, r.vereador, r.assunto, ...r.secretarias.map((s) => s.nomeSecretaria)].join(" ");
 }
 
-const porNumero = (a: LinhaRequerimento, b: LinhaRequerimento) => a.numero.localeCompare(b.numero, "pt-BR", { numeric: true });
+const porNumero = (a: LinhaRequerimento, b: LinhaRequerimento) => compararNumeros(a.numero, b.numero);
 
 export const ORDENS_REQUERIMENTOS: OrdemLista<LinhaRequerimento>[] = [
   {

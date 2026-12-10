@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { normalizarNumero } from "@/lib/requerimentos/numero";
 import { z } from "zod";
 
 import { criarClienteServidor } from "@/lib/supabase/server";
@@ -42,9 +43,12 @@ export async function criarRequerimento(
     return { sucesso: false, erro: analise.error.issues[0]?.message ?? "Dados inválidos" };
   }
 
+  const numero = normalizarNumero(analise.data.numero, analise.data.recebidoEm);
+  if (!numero.ok) return { sucesso: false, erro: numero.erro };
+
   const supabase = await criarClienteServidor();
   const { data, error } = await supabase.rpc("criar_requerimento", {
-    p_numero: analise.data.numero,
+    p_numero: numero.numero,
     p_vereador: analise.data.vereador,
     p_assunto: analise.data.assunto,
     p_recebido_em: analise.data.recebidoEm,
@@ -56,7 +60,7 @@ export async function criarRequerimento(
       // Número repetido é engano de digitação, não falha do sistema: diz qual número e o que fazer.
       return {
         sucesso: false,
-        erro: `Já existe um requerimento com o número ${analise.data.numero}. Confira o número ou procure o existente na lista.`,
+        erro: `Já existe um requerimento com o número ${numero.numero}. Confira o número ou procure o existente na lista.`,
       };
     }
     console.error("[criarRequerimento] erro na RPC:", error);

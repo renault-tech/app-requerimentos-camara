@@ -929,7 +929,7 @@ export function ModalNovoRequerimento({
             <input
               value={numero}
               onChange={(e) => setNumero(e.target.value)}
-              placeholder="Ex.: 045/2026"
+              placeholder="Ex.: 001-2026"
               className={`${ESTILO_CAMPO} mt-1 w-full`}
             />
           </div>
