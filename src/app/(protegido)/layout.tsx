@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { CabecalhoRequerimentos } from "@/components/layout/cabecalho-requerimentos";
 import { AjusteDeRolagem } from "@/components/modulo/ajuste-de-rolagem";
+import { VoltarAoTopo } from "@/components/modulo/voltar-ao-topo";
 import { AvisoConexao } from "@/components/modulo/estados-tela";
 import { BoasVindasDesign } from "@/components/ajuda/boas-vindas-design";
 import { AvisoNovidade } from "@/components/ajuda/aviso-novidade";
@@ -53,6 +54,7 @@ export default async function LayoutProtegido({ children }: { children: React.Re
       <div className="mx-auto max-w-[110rem] px-3 py-4 sm:px-5 sm:py-5 print:max-w-none print:p-0">
         <main id="conteudo" className="min-w-0">
           <AjusteDeRolagem />
+          <VoltarAoTopo />
           <AvisoConexao />
           {children}
         </main>
